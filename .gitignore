@@ -1,0 +1,114 @@
+
+# =====================================
+# DEPENDENCIES
+# =====================================
+
+node_modules/
+**/node_modules/
+
+# =====================================
+# ENVIRONMENT VARIABLES & SECRETS
+# =====================================
+
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# =====================================
+# BUILD OUTPUTS
+# =====================================
+
+dist/
+build/
+coverage/
+.next/
+out/
+
+# =====================================
+# LOG FILES
+# =====================================
+
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =====================================
+# REACT FRONTEND
+# =====================================
+
+client/build/
+client/dist/
+client/.vite/
+client/coverage/
+
+# =====================================
+# NODE / EXPRESS BACKEND
+# =====================================
+
+server/dist/
+server/build/
+server/coverage/
+server/.cache/
+
+# Uploaded photos and local storage
+server/uploads/
+server/storage/
+
+# =====================================
+# CACHE & TEMPORARY FILES
+# =====================================
+
+.cache/
+.temp/
+.tmp/
+*.tmp
+*.bak
+*.swp
+
+# =====================================
+# OPERATING SYSTEM FILES
+# =====================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =====================================
+# EDITORS & IDEs
+# =====================================
+
+.vscode/
+.idea/
+*.suo
+*.user
+*.code-workspace
+
+# =====================================
+# TYPESCRIPT
+# =====================================
+
+*.tsbuildinfo
+
+# =====================================
+# TESTING
+# =====================================
+
+.nyc_output/
+
+# =====================================
+# DEPLOYMENT & LOCAL CONFIG
+# =====================================
+
+.vercel/
+.netlify/
+
+# =====================================
+# LOCAL DATABASES
+# =====================================
+
+*.sqlite
+*.sqlite3
+*.db
