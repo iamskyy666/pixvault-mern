@@ -13,7 +13,6 @@ import TrashPage from "./pages/TrashPage";
 function App() {
   return (
     <>
-      <h3>App/Home-Page</h3>
       <Toaster position="bottom-right" />
       <Routes>
         {/* PUBLIC ROUTE(S) 👥 */}
