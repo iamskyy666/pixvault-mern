@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import SideBar from "./SideBar";
 import NavBar from "./Navbar";
+import CreateAlbumModal from "../albums/CreateAlbumModal";
 
 function AppLayout() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,13 +41,20 @@ function AppLayout() {
       <div className="flex-1 flex overflow-hidden min-h-0 relative">
         <SideBar
           onCloseMobile={() => setIsMobileSideBarOPen(false)}
-          openCreateAlbumClick={() => openCreateAlbum()}
+          onCreateAlbumClick={() => openCreateAlbum()}
           onUploadClick={() => setIsUploadOPen(true)}
         />
         <main className="app-main-content">
           <Outlet />
         </main>
       </div>
+
+      <CreateAlbumModal
+        isOpen={createAlbumState.isOpen}
+        onClose={() => setCreateAlbumState({ isOpen: false, photoIds: [] })}
+        onAlbumCreated={handleAlbumCreate}
+        initialPhotoIds={createAlbumState.photoIds}
+      />
     </div>
   );
 }
