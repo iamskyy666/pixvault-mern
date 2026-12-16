@@ -3,10 +3,11 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import SideBar from "./SideBar";
 import NavBar from "./Navbar";
 import CreateAlbumModal from "../albums/CreateAlbumModal";
+import UploadModal from "../photos/UploadModal";
 
 function AppLayout() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [isUploadOpen, setIsUploadOPen] = useState(false);
+  const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [isMobileSideBarOPen, setIsMobileSideBarOPen] = useState(false);
   const [createAlbumState, setCreateAlbumState] = useState({ isOpen: false });
 
@@ -35,14 +36,14 @@ function AppLayout() {
       <NavBar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        onUploadClick={() => setIsUploadOPen(true)}
+        onUploadClick={() => setIsUploadOpen(true)}
         onToggleSideBar={() => setIsMobileSideBarOPen((prev) => !prev)}
       />
       <div className="flex-1 flex overflow-hidden min-h-0 relative">
         <SideBar
           onCloseMobile={() => setIsMobileSideBarOPen(false)}
           onCreateAlbumClick={() => openCreateAlbum()}
-          onUploadClick={() => setIsUploadOPen(true)}
+          onUploadClick={() => setIsUploadOpen(true)}
         />
         <main className="app-main-content">
           <Outlet />
@@ -54,6 +55,11 @@ function AppLayout() {
         onClose={() => setCreateAlbumState({ isOpen: false, photoIds: [] })}
         onAlbumCreated={handleAlbumCreate}
         initialPhotoIds={createAlbumState.photoIds}
+      />
+      <UploadModal
+        isOpen={isUploadOpen}
+        onClose={() => setIsUploadOpen(false)}
+        onUploadSuccess={handleUploadSuccess}
       />
     </div>
   );
