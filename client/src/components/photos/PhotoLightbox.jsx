@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { X, ChevronLeftIcon, ChevronRightIcon, StarIcon, InfoIcon, Download, Trash2, FolderPlus, Calendar, HardDrive, Maximize2, Film, SparkleIcon } from "lucide-react";
 
 export const PhotoLightbox = ({ photos, currentPhoto, onClose, onToggleFavorite, onTrashPhoto, onAddToAlbum }) => {

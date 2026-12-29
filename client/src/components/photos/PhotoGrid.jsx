@@ -1,5 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
 import { useMemo } from "react";
+import PhotoCard from "./PhotoCard";
 
 const PhotoGrid = ({
   photos,
@@ -82,7 +83,20 @@ const PhotoGrid = ({
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                 {/* TEMP. PLACEHOLDER (COMPONENT - LATER) */}
                 {groupPhotos.map((photo) => (
-                  <img src={photo.url} alt="" className="" key={photo._id} />
+                  // <img src={photo.url} alt="" className="" key={photo._id} />
+                  <PhotoCard
+                    key={photo._id}
+                    photo={photo}
+                    isSelected={selectedIds.includes(photo._id)}
+                    onToggleSelect={() => onToggleSelect(photo._id)}
+                    onToggleFavorite={() => onToggleFavorite(photo._id)}
+                    onClick={() => onSelectPhoto(photo)}
+                    onRemoveFromAlbum={
+                      onRemoveFromAlbum
+                        ? () => onRemoveFromAlbum(photo._id)
+                        : undefined
+                    }
+                  />
                 ))}
               </div>
             </div>

@@ -4,6 +4,7 @@ import { DUMMY_MEDIA } from "../assets/assets";
 import { FilmIcon, ImageIcon, Upload } from "lucide-react";
 import Loading from "../components/common/Loading";
 import PhotoGrid from "../components/photos/PhotoGrid";
+import { PhotoLightbox } from "../components/photos/PhotoLightbox";
 
 const PhotosPage = () => {
   const { searchQuery, onOpenUpload, openCreateAlbum } = useOutletContext();
@@ -123,10 +124,18 @@ const PhotosPage = () => {
           onSelectPhoto={(photo) => setActivePhoto(photo)}
         />
       )}
+      <PhotoLightbox
+        photos={photos}
+        currentPhoto={activePhoto}
+        onClose={() => setActivePhoto(null)}
+        onToggleFavorite={toggleFavorite}
+        onTrashPhoto={handleTrash}
+        onAddToAlbum={(photo) => {
+          openCreateAlbum?.(photo._id);
+        }}
+      />
     </div>
   );
 };
 
 export default PhotosPage;
-
-// 02:50:00 🕰️
