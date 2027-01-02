@@ -1,4 +1,3 @@
-import React from "react";
 import { Toaster } from "react-hot-toast";
 import { Navigate, Route, Routes } from "react-router-dom";
 
@@ -36,4 +35,4 @@ function App() {
 
 export default App;
 
-// 03:53:00 🕰️
+// 04:09:00 🕰️
